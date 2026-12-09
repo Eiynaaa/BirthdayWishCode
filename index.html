@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Welcome Screen -->
+    <section id="welcomeScreen" class="screen">
+        <div class="welcome-card">
+
+            <div class="cake">🎂</div>
+
+            <p class="small-heading">A LITTLE SOMETHING FOR YOU</p>
+
+            <h1>Hi, Encik Faris!</h1>
+
+            <p class="subtitle">
+                Before you go, there's a little something I'd like you to see.
+            </p>
+
+            <button onclick="startBirthday()">Let's Celebrate! ⭐</button>
+
+            <p class="footer">
+                Just wanna cheer you up today. 🌈
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- Main Birthday Page -->
+    <section id="mainPage" class="screen hidden">
+        <div class="birthday-card">
+
+            <div class="cake">
+    <img src="birthday-surprise.png" alt="Birthday Cake" style="width: 300px; height: auto;">
+</div>
+
+            <p class="small-heading">A SPECIAL OCCASION</p>
+
+            <h1>Happy Birthday!</h1>
+
+            <p class="subtitle">
+                A little wish has been prepared just for you.
+            </p>
+
+            <button onclick="showSurprise()">Open it! 🥳✨</button>
+
+
+            <!-- Birthday Wish -->
+            <div id="birthdayMessage" class="hidden message">
+
+                <h2>Happy Birthday, Encik Faris! 🎂🌈</h2>
+
+                <p>
+                    Wishing you a wonderful birthday filled with happiness,
+                    laughter and endless blessings.
+                </p>
+
+                <p>
+                    Semoga Allah sentiasa kurniakan kesihatan yang baik,
+                    dipermudahkan segala urusan, diluaskan rezeki dan
+                    diberikan kebahagiaan dalam setiap langkah kehidupan.
+                    May all your wishes and prayers come true.
+                </p>
+
+                <p class="closing">
+                    Best wishes and happy birthday! 🎂
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Background Music -->
+    <audio id="birthdayAudio" loop>
+        <source src="birthday-music.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+
+    <script>
+
+        const audio = document.getElementById("birthdayAudio");
+
+
+        // Start Birthday
+        function startBirthday() {
+
+            document.getElementById("welcomeScreen").classList.add("hidden");
+
+            document.getElementById("mainPage").classList.remove("hidden");
+
+            audio.play().catch(error => {
+                console.log("Music error:", error);
+            });
+
+        }
+
+
+        // Show Birthday Wish
+        function showSurprise() {
+
+            document.getElementById("birthdayMessage").classList.remove("hidden");
+
+            createConfetti();
+
+        }
+
+
+        // Create Confetti Animation
+        function createConfetti() {
+
+            const symbols = ["✦", "✧", "★", "☆", "⭐"];
+
+            for (let i = 0; i < 45; i++) {
+
+                const confetti = document.createElement("span");
+
+                confetti.className = "confetti";
+
+                confetti.innerHTML = symbols[
+                    Math.floor(Math.random() * symbols.length)
+                ];
+
+                confetti.style.left = Math.random() * 100 + "vw";
+
+                confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
